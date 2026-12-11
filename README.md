@@ -1,39 +1,37 @@
-# Fedora Workstation Dotfiles
+# vzalxndr's dotfiles
 
-Automated bootstrap script and [GNU Stow](https://www.gnu.org/software/stow/) dotfiles for a full-stack development environment on Fedora Workstation.
+my fedora workstation setup and gnu stow configs.
 
-## Stack
+## installed stuff
 
-- **Runtimes & SDKs:** .NET SDK 8.0 & 10.0, Node.js (LTS), and Python via `mise`
-- **IDEs & AI Tools:** JetBrains Toolbox, VS Code, Cursor, Google Antigravity CLI (`agy`)
-- **CLI & Shell:** Bash, Starship, Zoxide, `fzf`, `ripgrep`, `bat`, `fd`, `tmux`, Git, GitHub CLI (`gh`), Docker (`moby-engine`)
-- **Desktop Apps:** Telegram, Discord (Flathub), balenaEtcher
-- **UI & Automation:** JetBrainsMono Nerd Font (`12pt` system/Ptyxis terminal, `14px` IDE editor & integrated terminal), Inter UI font, scheduled light/dark theme & 4K wallpaper switcher (`16:00–06:00` dark) via `systemd` user timer
+- **shell:** bash, starship, zoxide, fzf, ripgrep, bat, fd, tmux
+- **sdks & runtimes:** .net 8 & 10, node.js (lts), python (via mise)
+- **editors & tools:** vs code, cursor, jetbrains toolbox, antigravity cli (`agy`), docker (`moby-engine`), github cli (`gh`)
+- **apps:** telegram, discord (flathub), balenaetcher
+- **fonts:** jetbrainsmono nerd font (12pt terminal, 14px editor & integrated terminal), inter
 
-## Repository Layout
+## layout
 
-Each top-level directory is a GNU Stow package mirroring `$HOME`:
+```text
+bash/         ~/.bashrc, ~/.bash_profile
+starship/     ~/.config/starship.toml
+vscode/       ~/.config/Code/User/settings.json
+cursor/       ~/.config/Cursor/User/settings.json
+scripts/      ~/.local/bin/auto-theme.sh
+systemd/      ~/.config/systemd/user/auto-theme.{service,timer}
+wallpapers/   ~/.local/share/wallpapers/{day,night}.png
+```
 
-| Package | Target | Description |
-| :--- | :--- | :--- |
-| `bash/` | `~/.bashrc`, `~/.bash_profile` | Clean `PATH` setup, aliases, `mise`, `starship`, and `zoxide` |
-| `starship/` | `~/.config/starship.toml` | Prompt configuration with Nerd Font symbols |
-| `vscode/` | `~/.config/Code/User/settings.json` | VS Code editor, theme sync, and `14px` terminal settings |
-| `cursor/` | `~/.config/Cursor/User/settings.json` | Cursor editor, theme sync, and `14px` terminal settings |
-| `scripts/` | `~/.local/bin/auto-theme.sh` | GNOME light/dark theme and wallpaper switcher |
-| `systemd/` | `~/.config/systemd/user/auto-theme.*` | User service & timer running at `06:00` and `16:00` |
-| `wallpapers/` | `~/.local/share/wallpapers/` | 4K (`3840x2160`) minimal day (`#FFFFFF`) and night (`#000000`) wallpapers |
+## setup
 
-## Usage
-
-### Full Workstation Bootstrap
+full bootstrap on a fresh fedora install:
 
 ```bash
 git clone https://github.com/vzalxndr/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-### Symlink Dotfiles Only
+configs only (with gnu stow):
 
 ```bash
 sudo dnf install -y stow
@@ -42,10 +40,6 @@ cd ~/dotfiles
 stow -R -t ~ bash starship vscode cursor scripts systemd wallpapers
 ```
 
-### Custom Wallpapers
+## theme & wallpapers
 
-Replace `day.png` and `night.png` in `wallpapers/.local/share/wallpapers/` (or use `.jpg`/`.jpeg`/`.webp`), then run:
-
-```bash
-~/.local/bin/auto-theme.sh
-```
+`auto-theme.timer` runs at `06:00` and `16:00` (dark mode from `16:00` to `06:00`, light mode otherwise) and sets 4k `day.png` / `night.png` wallpapers from `~/.local/share/wallpapers/`.
