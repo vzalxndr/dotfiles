@@ -29,7 +29,7 @@ Each top-level directory is a GNU Stow package mirroring `$HOME`:
 ### Full Workstation Bootstrap
 
 ```bash
-git clone <your-repo-url> ~/dotfiles
+git clone https://github.com/vzalxndr/dotfiles.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
