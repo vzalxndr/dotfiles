@@ -1,0 +1,6 @@
+[Unit]
+Description=Switch GNOME light/dark theme and wallpaper by schedule
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/auto-theme.sh

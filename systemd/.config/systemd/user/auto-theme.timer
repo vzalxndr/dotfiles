@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule GNOME light/dark theme at 06:00 and 16:00
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+OnCalendar=*-*-* 16:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
